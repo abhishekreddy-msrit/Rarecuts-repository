@@ -22,7 +22,6 @@ class MongoChatHistoryRepository:
         max_turns: int = 10,
         collection_name: str = CHAT_MESSAGES_COLLECTION,
     ) -> None:
-        self._client = client
         self._collection: AsyncIOMotorCollection = client[db_name][collection_name]
         self._max_messages = max_turns * 2
 
@@ -68,6 +67,3 @@ class MongoChatHistoryRepository:
         await self._collection.delete_many(
             {"_id": {"$in": [document["_id"] for document in oldest]}}
         )
-
-    def close(self) -> None:
-        self._client.close()

@@ -2,9 +2,9 @@
 
 from unittest.mock import MagicMock, patch
 
-# Patch motor before dependencies/main import a real AsyncIOMotorClient.
+# Patch where dependencies binds the client — shields tests from real TCP connections.
 _motor_client_patcher = patch(
-    "motor.motor_asyncio.AsyncIOMotorClient",
+    "dependencies.AsyncIOMotorClient",
     return_value=MagicMock(),
 )
 _motor_client_patcher.start()
